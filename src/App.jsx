@@ -166,7 +166,7 @@ export default function App() {
 
             <div className="social-strip">
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/unimeet_official?stkn=cnUxY3B1Nnc2amtl"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -249,17 +249,17 @@ export default function App() {
 
           <div className="kpi-grid">
             <div className="kpi-card">
-              <div className="kpi-num">14개교</div>
+              <div className="kpi-num">7개교</div>
               <div className="kpi-title">서비스 운영 및 가입 대학</div>
               <div className="kpi-note">*서울 및 수도권 주요 대학 확장 중</div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-num">850+명</div>
+              <div className="kpi-num">150+명</div>
               <div className="kpi-title">대학생 인증 누적 가입자</div>
               <div className="kpi-note">*학교 이메일(.ac.kr) 검증 완료 기준</div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-num">99.4%</div>
+              <div className="kpi-num">100%</div>
               <div className="kpi-title">실제 재학생 신원 검증률</div>
               <div className="kpi-note">*허위·광고성 계정 원천 차단</div>
             </div>
@@ -749,14 +749,14 @@ export default function App() {
 
             <div className="footer-social">
               <a
-                href="https://play.google.com/store"
+                href="https://play.google.com/store/apps/details?id=com.UniMeet.app"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Google Play
               </a>
               <a
-                href="https://apps.apple.com"
+                href="https://apps.apple.com/kr/app/%EC%9C%A0%EB%8B%88%EB%B0%8B/id6759556710"
                 target="_blank"
                 rel="noopener noreferrer"
               >

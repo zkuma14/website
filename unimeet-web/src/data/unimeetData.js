@@ -1,68 +1,145 @@
-export const PHONE_FEED_DATA = {
-  meal: [
-    {
-      id: 1,
-      meta: '상명대 · 컴퓨터과학과 외 1명',
-      time: '방금 전',
-      title: '12시 홍제/상명대 앞 공강 밥약 구해요!',
-      tags: ['#우주공강탈출', '#2대2밥약', '#카공가능'],
-    },
-    {
-      id: 2,
-      meta: '서대문·종로 연합 · 2명',
-      time: '8분 전',
-      title: '오후 3시 연남/홍대 쪽에서 가볍게 커피 한잔하실 분',
-      tags: ['#동갑선호', '#분위기맛집'],
-    },
-  ],
-  group: [
-    {
-      id: 3,
-      meta: '연세대·이화여대 연합 · 3:3',
-      time: '3분 전',
-      title: '금요일 저녁 신촌/홍대에서 3:3 과팅하실 팀 구합니다',
-      tags: ['#3대3미팅', '#분위기메이커', '#인증완료'],
-    },
-    {
-      id: 4,
-      meta: '건국대·세종대 · 2:2',
-      time: '15분 전',
-      title: '성수/건대입구에서 편하게 보드게임 & 저녁 드실 2분!',
-      tags: ['#2대2과팅', '#건대성수'],
-    },
-  ],
-  festival: [
-    {
-      id: 5,
-      meta: '학생회관 앞 주점 · 4번 테이블',
-      time: 'LIVE',
-      title: '남 3명 테이블입니다! 옆 테이블 합석 시그널 환영 🔥',
-      tags: ['#축제주점', '#실시간시그널', '#안주완비'],
-    },
-    {
-      id: 6,
-      meta: '노천극장 옆 야시장 · 11번 테이블',
-      time: '방금 전',
-      title: '여 2명 잠깐 같이 잔 부딪히실 분 시그널 보내주세요!',
-      tags: ['#쌍방수락합석', '#캠퍼스축제'],
-    },
-  ],
+import heroConnectImg from '../assets/hero-connect.jpg';
+import serviceMbtiImg from '../assets/service-mbti.webp';
+import servicePubImg from '../assets/service-pub.webp';
+import serviceSubwayImg from '../assets/service-subway.webp';
+import unimeetLogoImg from '../assets/unimeet-logo.png';
+
+export const HERO_SCREEN_IMAGE = heroConnectImg;
+
+export const SITE_LINKS = {
+  logo: unimeetLogoImg,
+  playStore: 'https://play.google.com/store/apps/details?id=com.UniMeet.app',
+  appStore: 'https://apps.apple.com/kr/app/%EC%9C%A0%EB%8B%88%EB%B0%8B/id6759556710',
+  instagram: 'https://www.instagram.com/unimeet_official?stkn=cnUxY3B1Nnc2amtl',
 };
 
-export const FEATURE_DETAILS = {
-  matching: {
-    title: '1:1 소개팅 & 2:2·3:3 과팅 매칭 시스템',
-    desc: '카카오톡 초대 링크로 친구와 팀을 결성한 뒤, 희망 지역(홍대, 성수, 건대, 혜화 등 21개 서울 핫플 상권)과 선호 조건을 입력해 매칭을 신청할 수 있습니다. 상대 팀이 수락하면 즉시 그룹 채팅방이 개설되며, 모든 참여자의 대학 인증 배지가 투명하게 표시됩니다.',
-  },
-  dining: {
-    title: '공강 밥약 · 스터디 즉석 번개',
-    desc: '시간표 사이 애매하게 빈 우주 공강 시간에 우리 학교 또는 인근 대학 학우들과 가볍게 식사하거나 카페에서 함께 공부할 메이트를 모집할 수 있습니다. 학교 이메일 인증을 거친 학우만 참여할 수 있어 안전합니다.',
-  },
-  festival: {
-    title: '대학 축제 주점 테이블 실시간 시그널',
-    desc: '축제 주점 현장에서 테이블 번호와 현재 인원을 등록하면 주변 테이블 리스트에 노출됩니다. 마음에 드는 테이블에 합석 시그널을 보내고 상대가 수락할 때만 정확한 테이블 위치와 채팅이 열립니다.',
-  },
+export const COMPANY_INFO = {
+  name: '유니밋 (UniMeet)',
+  ceo: '박윤성',
+  businessNumber: '781-07-03672',
+  commerceNumber: '제 2026-경기김포-0000 호',
+  address: '경기도 김포시',
+  email: 'unimeetofficial@gmail.com',
+  phone: '010-2170-0354',
 };
+
+export const KPI_ITEMS = [
+  {
+    value: '7개교',
+    title: '서비스 운영 및 가입 대학',
+    note: '*서울 및 수도권 주요 대학 확장 중',
+  },
+  {
+    value: '150+명',
+    title: '대학생 인증 누적 가입자',
+    note: '*학교 이메일(.ac.kr) 검증 완료 기준',
+  },
+  {
+    value: '100%',
+    title: '실제 재학생 신원 검증률',
+    note: '*허위·광고성 계정 원천 차단',
+  },
+];
+
+export const SERVICES_FEATURES = [
+  {
+    key: 'subway',
+    badge: '01 · SUBWAY SIGNAL',
+    name: '지하철 시그널',
+    titleLines: ['가벼운 동네 남사친·여사친', '집에서 20분 거리'],
+    description:
+      '지하철역에 자신의 시그널을 등록하고, 같은 노선·인근 역에 있는 인증된 대학생들과 가볍게 동네·통학 친구를 만들어 보세요.',
+    stats: [
+      { value: '1 ~ 9호선', label: '동네 기반 매칭' },
+      { value: '100%', label: '학교 인증 배지' },
+      { value: '첫 등록 무료', label: '부담 없는 만남' },
+    ],
+    image: serviceSubwayImg,
+    imageAlt: '지하철 시그널 서비스 표지 이미지',
+    imagePosition: 'center 25%',
+    prototypeSummary:
+      '내가 자주 이용하는 지하철 노선과 역에 시그널을 등록하면, 집에서 20분 거리 내 인증된 대학생들과 가볍게 동네친구·통학친구를 시작할 수 있는 프로토타입 기능입니다.',
+    prototypeSteps: [
+      '학교 웹메일 인증 완료 후 자주 이용하는 1~9호선 및 역 선택',
+      '인근 역 및 같은 노선 내 시그널을 등록한 대학생 확인',
+      '첫 등록 무료로 부담 없이 시그널 전송 후 대화 시작',
+    ],
+  },
+  {
+    key: 'mbti',
+    visualFirst: true,
+    badge: '02 · MBTI SIGNAL',
+    name: 'MBTI 시그널',
+    titleLines: ['인스타·연락처', '교환하는 플랫폼'],
+    description:
+      '내 MBTI와 잘 맞는 상대 성향을 선택해 나와 결이 통하는 캠퍼스·동네 친구를 찾고, 자연스럽게 인스타와 연락처를 교환해 보세요.',
+    stats: [
+      { value: '16가지', label: 'MBTI 성향 매칭' },
+      { value: '대화 코드', label: '취향·성향 필터' },
+      { value: '부담 제로', label: '가벼운 첫 인사' },
+    ],
+    image: serviceMbtiImg,
+    imageAlt: 'MBTI 시그널 서비스 표지 이미지',
+    imagePosition: 'center 20%',
+    prototypeSummary:
+      '자신의 MBTI와 선호하는 성향·대화 스타일을 바탕으로 이성친구뿐 아니라 동네친구·취향 친구까지 자연스럽게 연결되고 연락처를 교환할 수 있는 프로토타입 기능입니다.',
+    prototypeSteps: [
+      '내 MBTI 및 관심사·대화 스타일 키워드 설정',
+      '성향 궁합이 잘 맞는 동네·캠퍼스 유저 카드 확인',
+      '시그널 수락 후 인스타·연락처 교환 및 대화 시작',
+    ],
+  },
+  {
+    key: 'pub',
+    badge: '03 · UNIMEET PUB',
+    name: '유니밋 주점',
+    titleLines: ['매칭 카드 기반', '주점 실시간 테이블 매칭'],
+    description:
+      '대학 축제 주점이나 캠퍼스 인근 모임 자리에서 매칭 카드를 통해 테이블 인원과 분위기를 공유하고, 옆 테이블과 쌍방 수락으로 안전하게 합석·교류할 수 있습니다.',
+    stats: [
+      { value: '실시간', label: '테이블 번호 시그널' },
+      { value: '합석 매칭', label: '쌍방 수락 시 위치 공개' },
+      { value: '시즌 한정', label: '대학별 축제 라운지' },
+    ],
+    image: servicePubImg,
+    imageAlt: '유니밋 주점 서비스 표지 이미지',
+    imagePosition: 'center 55%',
+    prototypeSummary:
+      '축제 주점이나 대학가 모임 현장에서 매칭 카드로 우리 테이블 정보를 등록하고, 주변 테이블과 시그널을 주고받아 쌍방 수락 시 위치와 채팅이 열리는 프로토타입 기능입니다.',
+    prototypeSteps: [
+      '현재 모임 장소·테이블 인원 및 매칭 카드 등록',
+      '주변 테이블 리스트 확인 후 합석 시그널 보내기',
+      '쌍방 수락 시 위치 공개 및 전용 채팅방 오픈',
+    ],
+  },
+  {
+    key: 'others',
+    visualFirst: true,
+    badge: '04 · OTHER SERVICES',
+    name: '그 외 서비스',
+    titleLines: ['서비스 3개 외에', '그 외 서비스는 무엇이 있을까요?'],
+    description:
+      '지하철 시그널, MBTI 시그널, 유니밋 주점 외에도 공강 밥약, 동네 친구 번개, 스터디·카공 메이트 등 대학 생활에 필요한 다양한 연결 기능을 준비하고 있습니다.',
+    stats: [
+      { value: '밥 친구', label: '공강·동네 식사 매칭' },
+      { value: '카공·스터디', label: '시험기간 메이트' },
+      { value: '지속 확장', label: '캠퍼스 맞춤 기능' },
+    ],
+    otherItems: [
+      { title: '밥 친구 매칭', desc: '혼밥하기 아쉬운 공강·저녁 시간 동네 밥약' },
+      { title: '동네 친구 번개', desc: '이성친구가 아니어도 가볍게 만나는 산책·카페' },
+      { title: '카공 · 스터디', desc: '시험기간·프로젝트 함께할 캠퍼스 메이트' },
+      { title: '캠퍼스 이벤트', desc: '망한 시간표 대회 등 대학생 참여형 콘텐츠' },
+    ],
+    prototypeSummary:
+      '핵심 3가지 시그널 외에도 대학생들의 일상 속 가벼운 연결을 돕기 위해 밥 친구 매칭, 동네 친구 번개, 스터디 메이트 등 다양한 부가 서비스를 순차적으로 확장하고 있습니다.',
+    prototypeSteps: [
+      '밥 친구 매칭: 같은 캠퍼스·동네에서 부담 없이 한 끼 함께하기',
+      '동네 친구 번개: 집 근처 카페, 산책, 취미 활동 가볍게 모이기',
+      '카공·스터디 메이트: 도서관·카페에서 함께 집중할 학우 찾기',
+    ],
+  },
+];
 
 export const DISASTER_CHECKLIST = [
   { id: 1, label: '월요일 1교시(09:00) 전공 필수 배정', pts: 25 },

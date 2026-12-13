@@ -1,20 +1,21 @@
 import { Fragment } from 'react';
 import { SERVICES_FEATURES } from '../data/unimeetData';
 
+const OTHER_TONES = ['meal', 'signal', 'subway', 'meeting'];
+
 export default function ServicesSection({ onSelectService }) {
   return (
     <section className="services-section" id="services">
       <div className="container">
         <div className="section-head">
-          <div className="section-label">SERVICES &amp; FEATURES</div>
-          <h2>유니밋의 핵심 연결 서비스</h2>
-          <p>각 기능의 &apos;더 알아보기&apos;를 클릭하면 상세 페이지로 이동합니다.</p>
+          <h2 className="section-title">네 가지 방법으로 만나요</h2>
+          <p>각 기능을 누르면 이용 흐름을 자세히 볼 수 있어요.</p>
         </div>
 
         {SERVICES_FEATURES.map((feature) => {
           const infoBlock = (
             <div className="service-info">
-              <div className="service-badge">{feature.badge}</div>
+              <span className={`chip chip--${feature.chip.tone}`}>{feature.chip.en}</span>
               <h3>
                 {feature.titleLines.map((line, idx) => (
                   <Fragment key={line}>
@@ -24,66 +25,55 @@ export default function ServicesSection({ onSelectService }) {
                 ))}
               </h3>
               <p>{feature.description}</p>
-              <div className="service-mini-stats">
+              <dl className="service-stats">
                 {feature.stats.map((stat) => (
                   <div key={stat.label}>
-                    <div className="mini-stat-val">{stat.value}</div>
-                    <div className="mini-stat-lbl">{stat.label}</div>
+                    <dt>{stat.label}</dt>
+                    <dd>{stat.value}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
               <a
                 href={`?service=${feature.key}`}
-                className="btn-store btn-white"
+                className="btn btn-outline"
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectService(feature.key);
                 }}
               >
-                더 알아보기 →
+                {feature.name} 자세히 보기
               </a>
             </div>
           );
 
           const visualBlock = feature.image ? (
-            <div className="service-cover-wrap">
+            <div className={`service-cover tone--${feature.chip.tone}`}>
               <img
                 src={feature.image}
                 alt={feature.imageAlt}
-                className="service-cover-img"
                 style={{ objectPosition: feature.imagePosition || 'center' }}
               />
             </div>
           ) : (
-            <div className="service-visual">
-              <div className="visual-window">
-                <div className="visual-label">그 외 제공 · 예정 서비스</div>
-                <div className="other-services-grid">
-                  {feature.otherItems.map((item) => (
-                    <div key={item.title} className="other-service-item">
-                      <div className="other-service-title">{item.title}</div>
-                      <div className="other-service-desc">{item.desc}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <ul className="other-grid">
+              {feature.otherItems.map((item, i) => (
+                <li key={item.title} className={`other-item tone--${OTHER_TONES[i % 4]}`}>
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
+                </li>
+              ))}
+            </ul>
           );
 
           return (
-            <div key={feature.key} className="service-row">
-              {feature.visualFirst ? (
-                <>
-                  {visualBlock}
-                  {infoBlock}
-                </>
-              ) : (
-                <>
-                  {infoBlock}
-                  {visualBlock}
-                </>
-              )}
-            </div>
+            <article
+              key={feature.key}
+              id={`service-${feature.key}`}
+              className={`service-row ${feature.visualFirst ? 'is-flipped' : ''}`}
+            >
+              {infoBlock}
+              {visualBlock}
+            </article>
           );
         })}
       </div>

@@ -36,7 +36,7 @@ export default function Modal({ modal, onClose }) {
       >
         {modal.type === 'submit' && (
           <>
-            <h3 id={titleId}>🏆 망한 시간표 대회 응모 방법</h3>
+            <h3 id={titleId}>망한 시간표 대회 응모 방법</h3>
             <p>
               1. 에브리타임 시간표 캡처 후 유니밋 공식 인스타그램(
               <strong>@unimeet_official</strong>) 스토리 태그 또는 DM으로 보내주세요.
@@ -49,13 +49,13 @@ export default function Modal({ modal, onClose }) {
                 href={SITE_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-store btn-black btn-flex btn-sm"
+                className="btn btn-pink btn-flex"
               >
                 인스타그램으로 제보하기
               </a>
               <button
                 type="button"
-                className="btn-store btn-white btn-sm"
+                className="btn btn-outline"
                 onClick={onClose}
               >
                 닫기
@@ -72,7 +72,7 @@ export default function Modal({ modal, onClose }) {
             </p>
             <button
               type="button"
-              className="btn-store btn-white btn-full"
+              className="btn btn-outline btn-full"
               onClick={onClose}
             >
               닫기
@@ -88,7 +88,7 @@ export default function Modal({ modal, onClose }) {
             </p>
             <button
               type="button"
-              className="btn-store btn-white btn-full"
+              className="btn btn-outline btn-full"
               onClick={onClose}
             >
               닫기

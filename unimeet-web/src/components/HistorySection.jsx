@@ -3,23 +3,20 @@ import { HISTORY_MILESTONES } from '../data/unimeetData';
 export default function HistorySection() {
   return (
     <section className="history-section" id="history">
-      <div className="container">
-        <div className="section-head section-head--compact">
-          <div className="section-label">HISTORY</div>
-          <h2>유니밋이 걸어온 길</h2>
-          <p>
-            대학생의 실제 캠퍼스 불편함을 기술과 데이터로 해결하며 빠르게 성장하고 있습니다.
-          </p>
+      <div className="container history-grid">
+        <div className="section-head">
+          <h2 className="section-title">유니밋이 지나온 역</h2>
+          <p>상명대에서 출발해 수도권 대학으로 노선을 넓히고 있어요.</p>
         </div>
 
-        <div className="timeline-list">
+        <ol className="timeline">
           {HISTORY_MILESTONES.map((item) => (
-            <div key={item.date} className="timeline-item">
-              <div className="timeline-date">{item.date}</div>
-              <div className="timeline-title">{item.title}</div>
-            </div>
+            <li key={item.date} className="timeline-item">
+              <span className="timeline-date">{item.date}</span>
+              <span className="timeline-title">{item.title}</span>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

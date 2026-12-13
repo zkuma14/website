@@ -44,7 +44,8 @@ export const KPI_ITEMS = [
 export const SERVICES_FEATURES = [
   {
     key: 'subway',
-    badge: '01 · SUBWAY SIGNAL',
+    chip: { en: 'Subway', tone: 'subway' },
+    routeLabel: '지하철 시그널',
     name: '지하철 시그널',
     titleLines: ['가벼운 동네 남사친·여사친', '집에서 20분 거리'],
     description:
@@ -68,11 +69,12 @@ export const SERVICES_FEATURES = [
   {
     key: 'mbti',
     visualFirst: true,
-    badge: '02 · MBTI SIGNAL',
+    chip: { en: 'Signal', tone: 'signal' },
+    routeLabel: 'MBTI 시그널',
     name: 'MBTI 시그널',
-    titleLines: ['인스타·연락처', '교환하는 플랫폼'],
+    titleLines: ['MBTI 궁합으로', '결이 맞는 친구 찾기'],
     description:
-      '내 MBTI와 잘 맞는 상대 성향을 선택해 나와 결이 통하는 캠퍼스·동네 친구를 찾고, 자연스럽게 인스타와 연락처를 교환해 보세요.',
+      '내 MBTI와 잘 맞는 성향을 골라 결이 통하는 캠퍼스·동네 친구를 찾아보세요. 서로 수락했을 때만 인스타나 연락처를 주고받아요.',
     stats: [
       { value: '16가지', label: 'MBTI 성향 매칭' },
       { value: '대화 코드', label: '취향·성향 필터' },
@@ -91,7 +93,8 @@ export const SERVICES_FEATURES = [
   },
   {
     key: 'pub',
-    badge: '03 · UNIMEET PUB',
+    chip: { en: 'Meeting', tone: 'meeting' },
+    routeLabel: '유니밋 주점',
     name: '유니밋 주점',
     titleLines: ['매칭 카드 기반', '주점 실시간 테이블 매칭'],
     description:
@@ -115,9 +118,10 @@ export const SERVICES_FEATURES = [
   {
     key: 'others',
     visualFirst: true,
-    badge: '04 · OTHER SERVICES',
+    chip: { en: 'Meal', tone: 'meal' },
+    routeLabel: '밥 친구 · 카공',
     name: '그 외 서비스',
-    titleLines: ['서비스 3개 외에', '그 외 서비스는 무엇이 있을까요?'],
+    titleLines: ['밥 친구, 카공 메이트까지', '하나씩 늘려가는 중이에요'],
     description:
       '지하철 시그널, MBTI 시그널, 유니밋 주점 외에도 공강 밥약, 동네 친구 번개, 스터디·카공 메이트 등 대학 생활에 필요한 다양한 연결 기능을 준비하고 있습니다.',
     stats: [

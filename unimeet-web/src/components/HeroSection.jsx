@@ -1,30 +1,29 @@
-import { HERO_SCREEN_IMAGE, SITE_LINKS } from '../data/unimeetData';
+import { HERO_SCREEN_IMAGE, SERVICES_FEATURES, SITE_LINKS } from '../data/unimeetData';
 
 export default function HeroSection() {
   return (
     <section className="hero" id="top">
       <div className="container hero-grid">
-        <div>
-          <div className="eyebrow-pill">
-            <span className="pulse-dot" />
-            <span>대학생 인증 기반 캠퍼스 소셜 · 매칭 플랫폼</span>
-          </div>
+        <div className="hero-copy">
+          <p className="verified-badge">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 1.5 9.8 3l2.3-.2.6 2.2 2 1.2-.9 2.1.9 2.1-2 1.2-.6 2.2-2.3-.2L8 14.5 6.2 13l-2.3.2-.6-2.2-2-1.2.9-2.1-.9-2.1 2-1.2.6-2.2 2.3.2Z" />
+              <path d="m5.4 8.1 1.8 1.8 3.5-3.6" className="check" />
+            </svg>
+            학교 웹메일로 인증한 대학생만
+          </p>
 
           <h1>
-            연결로써 캠퍼스의
+            집에서 20분,
             <br />
-            불편함을 해결하고,
+            같은 노선 위
             <br />
-            대학 생활을 즐겁게.
+            대학생 친구.
           </h1>
-          <div className="hero-en">
-            Make campus life more connected, safe, and joyful.
-          </div>
 
           <p className="hero-sub">
-            대학생 기반 인증,
-            <br />
-            이성친구가 아니더라도 가벼운 동네친구부터 시작할 수 있습니다.
+            연애가 아니어도 괜찮아요. 통학 친구, 밥 친구, 카공 메이트처럼 가볍게
+            시작하세요. 서로 수락해야만 대화가 열려요.
           </p>
 
           <div className="store-row" id="download">
@@ -32,42 +31,43 @@ export default function HeroSection() {
               href={SITE_LINKS.playStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-store btn-black"
+              className="btn btn-ink"
             >
-              <span>Google Play 다운로드</span>
+              Google Play에서 받기
             </a>
             <a
               href={SITE_LINKS.appStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-store btn-white"
+              className="btn btn-outline"
             >
-              <span>App Store 다운로드</span>
+              App Store에서 받기
             </a>
-          </div>
-
-          <div className="social-strip">
-            <a
-              href={SITE_LINKS.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ↗ Instagram (@unimeet_official)
-            </a>
-            <span>·</span>
-            <a href="#events">🔥 망한 시간표 대회 참여하기</a>
           </div>
         </div>
 
-        <div>
-          <div className="phone-shell phone-shell--screen">
-            <img
-              src={HERO_SCREEN_IMAGE}
-              alt="UniMeet Connect 실제 서비스 화면"
-              className="phone-screen-img"
-            />
-          </div>
+        <div className="hero-phone">
+          <img
+            src={HERO_SCREEN_IMAGE}
+            alt="유니밋 앱 Connect 화면: 지하철 시그널, 시그널, 유니밋 주점, 밥 친구 매칭 메뉴"
+          />
         </div>
+      </div>
+
+      <div className="container">
+        <nav className="route" aria-label="유니밋 서비스 노선">
+          <ol className="route-stops">
+            {SERVICES_FEATURES.map((feature, i) => (
+              <li key={feature.key} style={{ '--i': i }}>
+                <a href={`#service-${feature.key}`} className="route-stop">
+                  <span className="route-dot" aria-hidden="true" />
+                  <span className={`chip chip--${feature.chip.tone}`}>{feature.chip.en}</span>
+                  <span className="route-name">{feature.routeLabel}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </div>
     </section>
   );

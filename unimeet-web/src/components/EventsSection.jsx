@@ -57,110 +57,97 @@ export default function EventsSection({ onOpenSubmit }) {
       ? EVENT_BOARD_ITEMS
       : EVENT_BOARD_ITEMS.filter((item) => item.status === eventFilter);
 
+  const TONES = ['subway', 'signal', 'meeting', 'meal', 'signal'];
+
   return (
     <section className="events-section" id="events">
       <div className="container">
-        <div className="section-head section-head--compact">
-          <div className="section-label">CAMPAIGN &amp; EVENTS</div>
-          <h2>제1회 전국 대학생 망한 시간표 대회 🏆</h2>
+        <div className="section-head">
+          <h2 className="section-title">제1회 전국 대학생 망한 시간표 대회</h2>
           <p>
-            내 시간표 처참함 지수를 테스트하고, 끔찍한 공강 시간을 유니밋 밥약·과팅으로 구제받으세요.
+            내 시간표가 얼마나 처참한지 진단해 보고, 남는 공강은 유니밋 밥약으로 채워보세요.
           </p>
         </div>
 
         <div className="contest-grid">
-          <div className="panel-card">
-            <span className="tag-live">INTERACTIVE · 내 시간표 진단기</span>
-            <h3 className="panel-heading">해당하는 항목을 모두 클릭하세요</h3>
+          <div className="timetable-panel">
+            <h3 className="panel-heading">내 시간표 진단하기</h3>
+            <p className="panel-sub">해당하는 칸을 모두 눌러주세요.</p>
 
             <div className="checklist">
-              {DISASTER_CHECKLIST.map((item) => {
+              {DISASTER_CHECKLIST.map((item, i) => {
                 const isActive = selectedIds.includes(item.id);
                 return (
                   <button
                     key={item.id}
                     type="button"
                     aria-pressed={isActive}
-                    className={`check-row ${isActive ? 'active' : ''}`}
+                    className={`check-row tone--${TONES[i % TONES.length]} ${isActive ? 'active' : ''}`}
                     onClick={() => toggleDisasterItem(item.id)}
                   >
                     <span>{item.label}</span>
-                    <span className="check-pts">+{item.pts}점</span>
+                    <span className="check-pts">+{item.pts}</span>
                   </button>
                 );
               })}
             </div>
 
-            <button
-              type="button"
-              className="btn-store btn-black btn-full"
-              onClick={runDisasterDiagnosis}
-            >
-              내 시간표 처참함 점수 확인하기
+            <button type="button" className="btn btn-pink btn-full" onClick={runDisasterDiagnosis}>
+              처참함 점수 확인하기
             </button>
 
             {diagnosisResult && (
-              <div className="diagnosis-result">
-                <div className="diagnosis-score">
-                  처참함 지수 {diagnosisResult.score}점 / 100점
-                </div>
-                <div className="diagnosis-msg">{diagnosisResult.msg}</div>
-                <a href="#download" className="btn-store btn-black btn-full btn-sm">
-                  이 공강 시간, 유니밋에서 밥약·과팅 메이트 찾기 →
+              <div className="diagnosis-result" role="status">
+                <p className="diagnosis-score">
+                  <strong>{diagnosisResult.score}</strong>
+                  <span>/ 100점</span>
+                </p>
+                <p className="diagnosis-msg">{diagnosisResult.msg}</p>
+                <a href="#download" className="btn btn-ink btn-full btn-small">
+                  공강 밥약 메이트 찾으러 가기
                 </a>
               </div>
             )}
           </div>
 
-          <div className="panel-card hof-panel">
+          <div className="hof-panel">
             <div>
-              <span className="tag-live tag-live--dark">
-                HALL OF FAME · 실시간 투표
-              </span>
-              <h3 className="panel-heading">금주의 전설 시간표 TOP 3</h3>
-              <p className="panel-subtext">
-                가장 처참한 시간표에 &apos;위로하기&apos; 투표를 눌러주세요.
-              </p>
+              <h3 className="panel-heading">이번 주 전설의 시간표</h3>
+              <p className="panel-sub">가장 처참한 시간표에 위로를 보내주세요.</p>
 
-              <div>
+              <ol className="hof-list">
                 {INITIAL_HOF_ENTRIES.map((entry) => {
                   const isVoted = !!votedMap[entry.id];
                   const count = isVoted ? entry.baseCount + 1 : entry.baseCount;
                   return (
-                    <div key={entry.id} className="hof-card">
-                      <div className="hof-header">
-                        <span>
-                          {entry.rank} {entry.title}
-                        </span>
-                        <button
-                          type="button"
-                          className={`vote-btn ${isVoted ? 'voted' : ''}`}
-                          onClick={() => toggleVote(entry.id)}
-                        >
-                          {isVoted ? `위로완료 ${count}` : `위로하기 ${count}`}
-                        </button>
+                    <li key={entry.id} className="hof-card">
+                      <span className="hof-rank" aria-hidden="true">{entry.rank}</span>
+                      <div className="hof-text">
+                        <strong>{entry.title}</strong>
+                        <span>{entry.body}</span>
                       </div>
-                      <div className="hof-body">{entry.body}</div>
-                    </div>
+                      <button
+                        type="button"
+                        aria-pressed={isVoted}
+                        className={`vote-btn ${isVoted ? 'voted' : ''}`}
+                        onClick={() => toggleVote(entry.id)}
+                      >
+                        {isVoted ? '위로함' : '위로하기'} <span>{count}</span>
+                      </button>
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
             </div>
 
-            <div className="hof-footer">
-              <button
-                type="button"
-                className="btn-store btn-white btn-full btn-sm"
-                onClick={onOpenSubmit}
-              >
-                내 시간표 제보하고 아메리카노 기프티콘 받기
-              </button>
-            </div>
+            <button type="button" className="btn btn-outline btn-full" onClick={onOpenSubmit}>
+              내 시간표 제보하고 기프티콘 받기
+            </button>
           </div>
         </div>
 
         <div className="event-board-header">
-          <h3 className="event-board-title">유니밋 진행중 · 예정 이벤트</h3>
+          <h3 className="panel-heading">진행 중인 이벤트</h3>
           <div className="filter-tabs" role="tablist" aria-label="이벤트 상태 필터">
             {EVENT_FILTERS.map((filter) => (
               <button
@@ -179,20 +166,14 @@ export default function EventsSection({ onOpenSubmit }) {
 
         <div className="board-grid">
           {filteredEvents.map((ev) => (
-            <div key={ev.id} className="board-item">
+            <article key={ev.id} className={`board-item is-${ev.status}`}>
               <div>
-                <span
-                  className={`status-pill ${
-                    ev.status === 'live' ? 'status-live' : 'status-soon'
-                  }`}
-                >
-                  {ev.statusLabel}
-                </span>
+                <span className="status-pill">{ev.statusLabel}</span>
                 <h4 className="board-title">{ev.title}</h4>
                 <p className="board-desc">{ev.desc}</p>
               </div>
-              <div className="board-footer">{ev.footer}</div>
-            </div>
+              <p className="board-footer">{ev.footer}</p>
+            </article>
           ))}
         </div>
       </div>

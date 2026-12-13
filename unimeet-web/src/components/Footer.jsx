@@ -2,7 +2,7 @@ import { COMPANY_INFO, SITE_LINKS } from '../data/unimeetData';
 
 export default function Footer({ onOpenModal }) {
   return (
-    <footer id="company">
+    <footer id="company" className="site-footer">
       <div className="container">
         <div className="footer-top">
           <div className="corp-details">
@@ -53,7 +53,7 @@ export default function Footer({ onOpenModal }) {
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              TOP ↑
+              맨 위로
             </button>
           </div>
         </div>

@@ -12,19 +12,19 @@ export default function ServicePrototypePage({ serviceKey, onBack }) {
 
   return (
     <div className="prototype-page">
-      <header>
+      <header className="site-header">
         <div className="container nav-inner">
           <a href="?" className="brand" onClick={handleBackClick}>
             <img
               src={SITE_LINKS.logo}
-              alt="UniMeet"
+              alt=""
               className="brand-logo"
             />
             <span>UniMeet</span>
           </a>
-          <span className="prototype-badge">PROTOTYPE · {service.name}</span>
+          <span className="prototype-badge">{service.name} 미리보기</span>
           <div className="nav-actions">
-            <a href="?" className="btn-nav" onClick={handleBackClick}>
+            <a href="?" className="btn btn-ink btn-small" onClick={handleBackClick}>
               메인으로
             </a>
           </div>
@@ -34,13 +34,13 @@ export default function ServicePrototypePage({ serviceKey, onBack }) {
       <main className="prototype-main">
         <div className="container prototype-container">
           <div className="prototype-hero">
-            <div className="service-badge">{service.badge}</div>
+            <span className={`chip chip--${service.chip.tone}`}>{service.chip.en}</span>
             <h1 className="prototype-title">{service.name}</h1>
             <p className="prototype-desc">{service.prototypeSummary}</p>
           </div>
 
           {service.image ? (
-            <div className="prototype-media-card">
+            <div className={`prototype-media-card tone--${service.chip.tone}`}>
               <img
                 src={service.image}
                 alt={service.imageAlt}
@@ -49,23 +49,21 @@ export default function ServicePrototypePage({ serviceKey, onBack }) {
               />
             </div>
           ) : (
-            <div className="prototype-other-card">
-              <div className="other-services-grid">
-                {service.otherItems.map((item) => (
-                  <div key={item.title} className="other-service-item">
-                    <div className="other-service-title">{item.title}</div>
-                    <div className="other-service-desc">{item.desc}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <ul className="other-grid prototype-other">
+              {service.otherItems.map((item, i) => (
+                <li key={item.title} className={`other-item tone--${['meal', 'signal', 'subway', 'meeting'][i % 4]}`}>
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
+                </li>
+              ))}
+            </ul>
           )}
 
           <div className="prototype-steps-card">
-            <h2 className="prototype-steps-title">이용 흐름 (프로토타입)</h2>
-            <ol className="prototype-steps-list">
+            <h2 className="prototype-steps-title">이렇게 이용해요</h2>
+            <ol className="timeline timeline--steps">
               {service.prototypeSteps.map((step) => (
-                <li key={step}>{step}</li>
+                <li key={step} className="timeline-item"><span className="timeline-title">{step}</span></li>
               ))}
             </ol>
 
@@ -74,7 +72,7 @@ export default function ServicePrototypePage({ serviceKey, onBack }) {
                 href={SITE_LINKS.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-store btn-black"
+                className="btn btn-ink"
               >
                 Google Play에서 보기
               </a>
@@ -82,16 +80,16 @@ export default function ServicePrototypePage({ serviceKey, onBack }) {
                 href={SITE_LINKS.appStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-store btn-white"
+                className="btn btn-outline"
               >
                 App Store에서 보기
               </a>
               <a
                 href="?"
-                className="btn-store btn-white"
+                className="btn btn-ghost"
                 onClick={handleBackClick}
               >
-                ← 메인 페이지로 돌아가기
+                메인 페이지로 돌아가기
               </a>
             </div>
           </div>

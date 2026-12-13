@@ -5,7 +5,7 @@ const NAV_ITEMS = [
   { href: '#about', label: '유니밋 소개' },
   { href: '#services', label: '서비스' },
   { href: '#events', label: '망한 시간표 대회' },
-  { href: '#history', label: '지나온 역' },
+  { href: '#history', label: '히스토리' },
 ];
 
 export default function Header() {

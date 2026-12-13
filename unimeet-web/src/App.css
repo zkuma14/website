@@ -1,5 +1,5 @@
 /* ==========================================================
-   UniMeet — "노선도" design system
+   UniMeet design system
    Palette lifted from the logo (pink heart, blue loop, violet
    shadow) and the app's own pastel menu chips.
    ========================================================== */
@@ -14,7 +14,11 @@
   --pink: #FF3D8B;
   --pink-deep: #D3166A;
   --pink-soft: #FFE4EF;
+  --orange: #FF9F2E;
   --blue: #3D7BFF;
+  --violet: #5B3DF5;
+  /* The logo stroke: heart (pink -> orange) into loop (blue) */
+  --brand-grad: linear-gradient(100deg, #FF3D8B 0%, #FF9F2E 45%, #FF3D8B 70%, #3D7BFF 100%);
 
   /* App chip tones: bg / fg */
   --subway-bg: #DCEBFF;  --subway-fg: #1F4FB8;
@@ -111,8 +115,8 @@ img { display: block; max-width: 100%; }
 .btn-ink { background: var(--ink); color: #fff; }
 .btn-ink:hover { background: #342B52; }
 
-.btn-pink { background: var(--pink); color: #fff; }
-.btn-pink:hover { background: var(--pink-deep); }
+.btn-pink { background: var(--pink-deep); color: #fff; }
+.btn-pink:hover { background: #B10F57; }
 
 .btn-outline { background: var(--paper); border-color: var(--line); color: var(--ink); }
 .btn-outline:hover { border-color: var(--ink); }
@@ -182,11 +186,13 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: 72px 0 0;
+  position: relative;
+  padding: 80px 0 0;
   overflow: hidden;
 }
 
 .hero-grid {
+  position: relative;
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
   gap: 48px;
@@ -238,57 +244,41 @@ img { display: block; max-width: 100%; }
 }
 .hero-phone img { width: 100%; border-radius: 34px; }
 
-/* The route: the one bold moment on the page */
-.route {
-  position: relative;
-  margin: 72px 0 0;
-  padding: 0 0 72px;
-}
-.route::before {
-  content: '';
+/* The ribbon: the logo's stroke looping through the hero.
+   The one bold moment on the page. */
+.hero-ribbon {
   position: absolute;
-  left: 0; right: 0;
-  top: 11px;
-  height: 8px;
-  border-radius: 8px;
-  background: var(--pink);
-  transform-origin: left center;
-  animation: route-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 720px;
+  pointer-events: none;
 }
+.hero-ribbon path {
+  fill: none;
+  stroke: url(#ribbon-grad);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ribbon-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+@keyframes ribbon-draw { to { stroke-dashoffset: 0; } }
 
-.route-stops {
+.service-strip {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  margin-top: 96px;
+  border-top: 1px solid var(--line);
 }
-
-.route-stop {
+.strip-item {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding-right: 16px;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 16px 32px 0;
 }
-.route-dot {
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 6px solid var(--ink);
-  margin-bottom: 6px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-  animation: stop-in 0.35s ease-out both;
-  animation-delay: calc(0.45s + var(--i) * 0.15s);
-}
-.route-name {
-  font-size: var(--step-1);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-.route-stop:hover .route-dot { transform: scale(1.15); border-color: var(--pink-deep); }
-.route-stop:hover .route-name { text-decoration: underline; text-underline-offset: 5px; }
-
-@keyframes route-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes stop-in { from { transform: scale(0); } to { transform: scale(1); } }
+.strip-name { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.02em; }
+.strip-item:hover .strip-name { text-decoration: underline; text-underline-offset: 5px; }
 
 /* ---------- Shared section heads ---------- */
 .section-title {
@@ -302,6 +292,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- About ---------- */
 .about-section {
+  position: relative;
   padding: 104px 0;
   background: var(--ink);
   color: #fff;
@@ -326,6 +317,14 @@ img { display: block; max-width: 100%; }
 .kpi { padding: 20px 16px 0 0; display: flex; flex-direction: column-reverse; gap: 4px; }
 .kpi dd { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
 .kpi dt { font-size: var(--step--1); color: rgba(255, 255, 255, 0.62); line-height: 1.45; }
+
+.about-section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--brand-grad);
+}
 
 /* ---------- Services ---------- */
 .services-section { padding: 112px 0 64px; }
@@ -467,7 +466,10 @@ img { display: block; max-width: 100%; }
   animation: result-in 0.3s ease-out;
 }
 .diagnosis-score { display: flex; align-items: baseline; gap: 8px; color: var(--pink-deep); }
-.diagnosis-score strong { font-size: 3.5rem; font-weight: 900; line-height: 1; letter-spacing: -0.05em; }
+.diagnosis-score strong {
+  background: linear-gradient(100deg, #FF3D8B, #FF9F2E);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-size: 3.5rem; font-weight: 900; line-height: 1; letter-spacing: -0.05em; }
 .diagnosis-score span { font-weight: 700; }
 .diagnosis-msg { margin: 12px 0 18px; font-size: 0.9375rem; color: var(--ink-2); }
 @keyframes result-in { from { opacity: 0; transform: translateY(6px); } }
@@ -563,7 +565,7 @@ img { display: block; max-width: 100%; }
   left: 11px; top: 12px; bottom: 12px;
   width: 6px;
   border-radius: 6px;
-  background: var(--pink);
+  background: linear-gradient(180deg, #FF3D8B, #FF9F2E 50%, #3D7BFF);
 }
 .timeline-item {
   position: relative;
@@ -582,7 +584,8 @@ img { display: block; max-width: 100%; }
   background: var(--paper);
   border: 6px solid var(--ink);
 }
-.timeline-item:first-child::before { border-color: var(--pink-deep); }
+.timeline-item:first-child::before { border-color: var(--pink); }
+.timeline-item:last-child::before { border-color: var(--blue); }
 .timeline-date {
   font-size: 0.875rem;
   font-weight: 800;
@@ -685,6 +688,8 @@ img { display: block; max-width: 100%; }
   .board-grid { grid-template-columns: 1fr; }
   .about-grid, .history-grid { gap: 40px; }
 
+  .service-strip { grid-template-columns: 1fr 1fr; }
+  .hero-ribbon { top: auto; bottom: 120px; height: 520px; opacity: 0.9; }
   .menu-toggle { display: inline-flex; }
   .nav-links {
     display: none;
@@ -701,23 +706,9 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 640px) {
-  /* Route turns vertical on phones, like a line map */
-  .route { margin-top: 56px; padding-bottom: 56px; }
-  .route::before {
-    top: 0; bottom: 56px; left: 11px; right: auto;
-    width: 8px; height: auto;
-    transform-origin: top center;
-    animation-name: route-draw-y;
-  }
-  .route-stops { grid-template-columns: 1fr; gap: 20px; }
-  .route-stop {
-    display: grid;
-    grid-template-columns: 30px auto 1fr;
-    align-items: center;
-    gap: 14px;
-  }
-  .route-dot { margin: 0; }
-  .route-name { font-size: 1.0625rem; }
+  .service-strip { grid-template-columns: 1fr; margin-top: 64px; }
+  .hero-ribbon { bottom: 350px; height: 480px; }
+  .strip-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
 
   .kpi-row, .service-stats { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .other-grid { grid-template-columns: 1fr; }
@@ -727,7 +718,6 @@ img { display: block; max-width: 100%; }
   .vote-btn { grid-column: 2; justify-self: start; }
   .prototype-badge { display: none; }
 }
-@keyframes route-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

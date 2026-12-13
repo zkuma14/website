@@ -45,7 +45,6 @@ export const SERVICES_FEATURES = [
   {
     key: 'subway',
     chip: { en: 'Subway', tone: 'subway' },
-    routeLabel: '지하철 시그널',
     name: '지하철 시그널',
     titleLines: ['가벼운 동네 남사친·여사친', '집에서 20분 거리'],
     description:
@@ -70,7 +69,6 @@ export const SERVICES_FEATURES = [
     key: 'mbti',
     visualFirst: true,
     chip: { en: 'Signal', tone: 'signal' },
-    routeLabel: 'MBTI 시그널',
     name: 'MBTI 시그널',
     titleLines: ['MBTI 궁합으로', '결이 맞는 친구 찾기'],
     description:
@@ -94,7 +92,6 @@ export const SERVICES_FEATURES = [
   {
     key: 'pub',
     chip: { en: 'Meeting', tone: 'meeting' },
-    routeLabel: '유니밋 주점',
     name: '유니밋 주점',
     titleLines: ['매칭 카드 기반', '주점 실시간 테이블 매칭'],
     description:
@@ -119,7 +116,6 @@ export const SERVICES_FEATURES = [
     key: 'others',
     visualFirst: true,
     chip: { en: 'Meal', tone: 'meal' },
-    routeLabel: '밥 친구 · 카공',
     name: '그 외 서비스',
     titleLines: ['밥 친구, 카공 메이트까지', '하나씩 늘려가는 중이에요'],
     description:

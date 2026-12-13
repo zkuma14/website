@@ -3,6 +3,26 @@ import { HERO_SCREEN_IMAGE, SERVICES_FEATURES, SITE_LINKS } from '../data/unimee
 export default function HeroSection() {
   return (
     <section className="hero" id="top">
+      <svg
+        className="hero-ribbon"
+        viewBox="0 0 1440 720"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="ribbon-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#FF3D8B" />
+            <stop offset="0.45" stopColor="#FF9F2E" />
+            <stop offset="0.7" stopColor="#FF3D8B" />
+            <stop offset="1" stopColor="#3D7BFF" />
+          </linearGradient>
+        </defs>
+        <path
+          pathLength="1"
+          d="M -60 640 C 260 700, 560 640, 820 520 C 1060 410, 1240 250, 1180 130 C 1120 20, 930 60, 940 200 C 950 360, 1200 470, 1500 420"
+        />
+      </svg>
+
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="verified-badge">
@@ -14,15 +34,13 @@ export default function HeroSection() {
           </p>
 
           <h1>
-            집에서 20분,
+            인증된 대학생끼리,
             <br />
-            같은 노선 위
-            <br />
-            대학생 친구.
+            부담 없이 연결돼요.
           </h1>
 
           <p className="hero-sub">
-            연애가 아니어도 괜찮아요. 통학 친구, 밥 친구, 카공 메이트처럼 가볍게
+            연애가 아니어도 괜찮아요. 동네 친구, 밥 친구, 취향 맞는 친구부터 가볍게
             시작하세요. 서로 수락해야만 대화가 열려요.
           </p>
 
@@ -55,18 +73,13 @@ export default function HeroSection() {
       </div>
 
       <div className="container">
-        <nav className="route" aria-label="유니밋 서비스 노선">
-          <ol className="route-stops">
-            {SERVICES_FEATURES.map((feature, i) => (
-              <li key={feature.key} style={{ '--i': i }}>
-                <a href={`#service-${feature.key}`} className="route-stop">
-                  <span className="route-dot" aria-hidden="true" />
-                  <span className={`chip chip--${feature.chip.tone}`}>{feature.chip.en}</span>
-                  <span className="route-name">{feature.routeLabel}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+        <nav className="service-strip" aria-label="유니밋 서비스 바로가기">
+          {SERVICES_FEATURES.map((feature) => (
+            <a key={feature.key} href={`#service-${feature.key}`} className="strip-item">
+              <span className={`chip chip--${feature.chip.tone}`}>{feature.chip.en}</span>
+              <span className="strip-name">{feature.name}</span>
+            </a>
+          ))}
         </nav>
       </div>
     </section>
